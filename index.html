@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrist Control of Prosthetic Hands with Object Pose Estimation</title>
+<meta name="description" content="A prosthetic wrist that estimates the tilt of an object from a head-mounted camera and an inertial sensor, and turns to match it. J. Korean Soc. Precis. Eng. 41(5), 2024.">
+<meta name="author" content="Seong Bin Park, Sang Ho Yun, Eun Soo Shin, Tae Hwan Choi, Woo Chul Nam">
+<meta name="theme-color" content="#22324b">
+<link rel="canonical" href="https://devsangho.github.io/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wrist Control of Prosthetic Hands with Object Pose Estimation">
+<meta property="og:description" content="A prosthetic wrist that reads the tilt of an object from a head-mounted camera and turns to match it.">
+<meta property="og:url" content="https://devsangho.github.io/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation/">
+<meta property="og:image" content="https://devsangho.github.io/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation/media/og.jpg">
+<meta property="og:image:secure_url" content="https://devsangho.github.io/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation/media/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tilted white mug with its estimated 3D bounding box, next to a prosthetic hand turned toward it">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="citation_title" content="Wrist Control of Prosthetic Hands with Object Pose Estimation">
+<meta name="citation_author" content="Park, Seong Bin">
+<meta name="citation_author" content="Yun, Sang Ho">
+<meta name="citation_author" content="Shin, Eun Soo">
+<meta name="citation_author" content="Choi, Tae Hwan">
+<meta name="citation_author" content="Nam, Woo Chul">
+<meta name="citation_journal_title" content="Journal of the Korean Society for Precision Engineering">
+<meta name="citation_publication_date" content="2024/05/01">
+<meta name="citation_volume" content="41">
+<meta name="citation_issue" content="5">
+<meta name="citation_firstpage" content="341">
+<meta name="citation_lastpage" content="346">
+<meta name="citation_doi" content="10.7736/JKSPE.024.019">
+<meta name="citation_language" content="ko">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+"headline":"Wrist Control of Prosthetic Hands with Object Pose Estimation",
+"alternateName":"Object Pose 추정을 이용한 의수 손목 제어",
+"url":"https://devsangho.github.io/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation/",
+"image":"https://devsangho.github.io/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation/media/og.jpg",
+"sameAs":"https://doi.org/10.7736/JKSPE.024.019",
+"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.7736/JKSPE.024.019"},
+"author":[{"@type":"Person","name":"Seong Bin Park"},{"@type":"Person","name":"Sang Ho Yun"},{"@type":"Person","name":"Eun Soo Shin"},{"@type":"Person","name":"Tae Hwan Choi"},{"@type":"Person","name":"Woo Chul Nam"}],
+"datePublished":"2024-05-01","inLanguage":"ko","pagination":"341-346",
+"license":"https://creativecommons.org/licenses/by-nc/3.0/",
+"isPartOf":{"@type":"PublicationIssue","issueNumber":"5","isPartOf":{"@type":"PublicationVolume","volumeNumber":"41","isPartOf":{"@type":"Periodical","name":"Journal of the Korean Society for Precision Engineering","issn":["1225-9071","2287-8769"]}}}}
+</script>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<header class="hero">
+  <div class="hero-text">
+    <h1>Wrist Control of Prosthetic Hands with Object Pose Estimation</h1>
+    <div class="hero-meta">
+      <p class="authors"><span>Seong Bin Park*,</span> <span>Sang Ho Yun*,</span> <span>Eun Soo Shin,</span> <span>Tae Hwan Choi,</span> <span>Woo Chul Nam<sup>#</sup></span></p>
+      <p class="affil">School of Mechanical Engineering, Chung-Ang University</p>
+      <p class="affil">*These authors contributed equally to this work. <span><sup>#</sup>Corresponding author.</span></p>
+      <p class="venue">Journal of the Korean Society for Precision Engineering 41(5), 341–346, 2024. In Korean.</p>
+      <p class="links"><a href="https://doi.org/10.7736/JKSPE.024.019">Paper</a><a href="https://github.com/devsangho/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation">Code</a><a href="#cite">BibTeX</a></p>
+    </div>
+  </div>
+  <div class="footage" id="hero-footage">
+    <video id="hero-video" muted loop playsinline preload="auto" poster="media/hero-poster.jpg" width="1280" height="960" aria-label="Recorded demonstration: a hand tilts a white mug, drawn with its estimated 3D bounding box and axes, and the prosthetic wrist turns to follow it">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+    <button class="toggle" type="button" id="hero-toggle" hidden>Pause</button>
+  </div>
+</header>
+
+<section class="summary wrap">
+  <p class="lead">A camera on the user’s head sees how an object is tilted. The prosthetic wrist turns to match, without asking for any extra muscle movement.</p>
+  <p class="note">Above: recorded demonstration from the project repository. The box and axes are the pose estimate drawn by the system. Excerpt, looped with a short dissolve.</p>
+</section>
+
+<section class="wrap split" aria-labelledby="problem">
+  <h2 id="problem">One muscle, too many jobs</h2>
+  <div class="prose">
+    <p>Prosthetic hands are mostly driven by electromyography (EMG) sensors on the muscles. Because one muscle has to command several motions, the user cannot move the wrist and the hand continuously at the same time.</p>
+    <p>A wrist that cannot rotate enough has a cost. Other parts of the arm compensate, which raises the chance of pain, discomfort and secondary musculoskeletal disorders.</p>
+    <p>This work gives the wrist its own source of information: one camera and one inertial measurement unit (IMU).</p>
+  </div>
+</section>
+
+<section class="deep" aria-labelledby="method">
+  <div class="wrap">
+    <h2 id="method">Separating the object’s tilt from the head’s</h2>
+    <div class="cols">
+      <p>Objectron, a pretrained deep learning model, detects the object in each 2D image and returns its 3D bounding box and rotation matrix. That rotation is measured from the camera, so when the head tilts, the estimate tilts with it.</p>
+      <p>An IMU fixed to the camera measures the camera’s own rotation. Multiplying the two, with a change of axes between the sensors, gives the object’s rotation in the world.</p>
+    </div>
+
+    <figure class="tilt" id="tilt">
+      <div class="tilt-pair">
+        <div>
+          <svg viewBox="0 0 480 320" role="img" aria-label="Camera view: as the head tilts, the mug appears to swing even though it is held still">
+            <defs>
+              <clipPath id="cl"><rect x="1" y="1" width="478" height="318"/></clipPath>
+              <g id="mug">
+                <path d="M39 -34 C84 -42 86 32 33 34" fill="none" stroke="#f3f3ef" stroke-width="11" stroke-linecap="round"/>
+                <path d="M-44 -62 L-31 58 A31 8 0 0 0 31 58 L44 -62 Z" fill="#f3f3ef"/>
+                <ellipse cx="0" cy="-62" rx="44" ry="11" fill="#c9cdd1"/>
+                <g fill="none" stroke="#dfe5ee" stroke-width="1.5">
+                  <path d="M-56 -66 H70 V74 H-56 Z M-34 -84 H92 V56 M-56 -66 L-34 -84 M70 -66 L92 -84 M70 74 L92 56"/>
+                </g>
+              </g>
+            </defs>
+            <g clip-path="url(#cl)" transform="translate(0 0)">
+              <g transform="translate(240 176)">
+                <g data-t="room" transform="rotate(-12)" stroke="#6f83a3" stroke-width="1.5">
+                  <path d="M-500 96 H500 M-168 96 V-500 M196 96 V-500"/>
+                </g>
+                <g data-t="cam-mug" transform="rotate(16)"><use href="#mug"/><path d="M0 0 V-124" stroke="#e8a06a" stroke-width="3"/></g>
+                <path d="M0 0 V-124" stroke="#e8a06a" stroke-width="2" stroke-dasharray="5 6"/>
+                <path data-t="cam-arc" d="M0 -124 A124 124 0 0 1 34.2 -119.2" fill="none" stroke="#e8a06a" stroke-width="3"/>
+              </g>
+            </g>
+            <rect x="1" y="1" width="478" height="318" fill="none" stroke="#dfe5ee" stroke-width="2"/>
+          </svg>
+          <p>In the camera image, the mug seems to swing</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 480 320" role="img" aria-label="World view: the camera frame tilts around the mug, whose corrected tilt stays the same">
+            <defs><clipPath id="cr"><rect width="480" height="320"/></clipPath></defs>
+            <g clip-path="url(#cr)"><g transform="translate(240 172) scale(.64)">
+              <path d="M-500 96 H500 M-168 96 V-500 M196 96 V-500" stroke="#6f83a3" stroke-width="2"/>
+              <g data-t="frame" transform="rotate(12)"><rect x="-240" y="-176" width="480" height="320" fill="none" stroke="#dfe5ee" stroke-width="3"/></g>
+              <g transform="rotate(28)"><use href="#mug"/><path d="M0 0 V-124" stroke="#e8a06a" stroke-width="4.5"/></g>
+              <path d="M0 0 V-124" stroke="#e8a06a" stroke-width="3" stroke-dasharray="7 8"/>
+              <path d="M0 -124 A124 124 0 0 1 58.2 -109.5" fill="none" stroke="#e8a06a" stroke-width="4.5"/>
+            </g></g>
+          </svg>
+          <p>After the IMU correction, its tilt holds still</p>
+        </div>
+      </div>
+      <figcaption>
+        <span>Illustration. The mug is held at a fixed tilt while the head-mounted camera rolls from side to side.</span>
+        <button class="toggle" type="button" id="tilt-toggle" hidden>Pause</button>
+      </figcaption>
+    </figure>
+
+    <p class="eq" role="math" aria-label="R world equals R IMU times R axis times R Objectron times R axis transposed"><i>R</i><sub>World</sub> = <i>R</i><sub>IMU</sub> × <i>R</i><sub>axis</sub> × <i>R</i><sub>Objectron</sub> × <i>R</i><span class="ss"><sup>T</sup><sub>axis</sub></span></p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="smooth">
+  <div class="split">
+    <h2 id="smooth">Keeping the trend, dropping the jumps</h2>
+    <div class="prose">
+      <p>Raw estimates from the model can jump sharply. A Gaussian filter smooths them before they reach the motor. After repeated tests, the authors chose σ&nbsp;=&nbsp;10, which follows the real change in tilt without abrupt moves.</p>
+    </div>
+  </div>
+  <figure class="fig7">
+    <picture>
+      <source media="(max-width: 700px)" srcset="media/fig7-sigma10.webp" width="1335" height="834">
+      <img src="media/fig7.webp" width="2400" height="498" loading="lazy" alt="Wrist angle in degrees over iterations for sigma 10, 15 and 20. The raw estimate, a dotted blue line, spikes between about 45 and 135 degrees; the filtered red line stays smooth.">
+    </picture>
+    <figcaption>Measured wrist angle over iterations: raw estimate (blue) and filtered (red). Fig.&nbsp;7 of the paper<span class="only-small">, cropped to σ&nbsp;=&nbsp;10</span>.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap hand" aria-labelledby="hand">
+  <figure>
+    <img src="media/fig3.webp" width="1500" height="976" loading="lazy" alt="Palm and back of the robot hand, labelled with finger module, controller and wrist module, with arrows for supination and pronation">
+    <figcaption>The hand, held by its wrist module. Fig.&nbsp;3 of the paper.</figcaption>
+  </figure>
+  <div class="prose">
+    <h2 id="hand">A light hand with a turning wrist</h2>
+    <p>The hand is adapted from the open-source HRI hand. A servo motor and a bearing at its base add forearm rotation, the wrist motion the authors consider most important. It has seven degrees of freedom and weighs about 0.8&nbsp;kg.</p>
+    <p>The wrist turns on its own, but the user still decides when to grasp. Two EMG channels on the forearm are classified as rest, flexion or extension: hold still, close, or open.</p>
+  </div>
+  <figure class="grasps">
+    <ul>
+      <li><img src="media/grasp-cup.webp" width="330" height="327" loading="lazy" alt="The hand holding a white cup">Cup</li>
+      <li><img src="media/grasp-ball.webp" width="332" height="327" loading="lazy" alt="The hand holding a tennis ball">Ball</li>
+      <li><img src="media/grasp-flat.webp" width="332" height="327" loading="lazy" alt="The hand holding a flat blue sponge">Flat</li>
+      <li><img src="media/grasp-disk.webp" width="330" height="327" loading="lazy" alt="The hand holding a roll of tape">Disk</li>
+      <li><img src="media/grasp-power.webp" width="333" height="327" loading="lazy" alt="The hand holding a green dumbbell">Power grip</li>
+    </ul>
+    <figcaption>Grasps performed by the hand. In the power grip it held about 5&nbsp;kg. From Fig.&nbsp;4(b) of the paper.</figcaption>
+  </figure>
+</section>
+
+<section class="results" aria-labelledby="results">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="results">The wrist follows the cup</h2>
+      <div class="prose">
+        <p>One participant wore the hand with their own forearm rotation restricted. Another handed them a plastic cup, 60&nbsp;×&nbsp;80&nbsp;×&nbsp;120&nbsp;mm, for about one minute indoors. The wrist angle followed the tilt of the cup well.</p>
+        <p>Commands ran at about <strong>10&nbsp;Hz</strong>, a delay of about <strong>100&nbsp;ms</strong>. The authors compare this with a human reaction time of 250&nbsp;ms or more.</p>
+      </div>
+    </div>
+    <figure>
+      <div class="fig8">
+        <img src="media/fig8-1.webp" width="960" height="542" loading="lazy" alt="Cup leaning slightly left, palm turned away from the camera">
+        <img src="media/fig8-2.webp" width="960" height="542" loading="lazy" alt="Cup upright, the hand starting to turn">
+        <img src="media/fig8-3.webp" width="960" height="542" loading="lazy" alt="Cup leaning slightly right, the hand turned a little further">
+        <img src="media/fig8-4.webp" width="960" height="542" loading="lazy" alt="Cup tilted further right, more of the palm visible">
+        <img src="media/fig8-5.webp" width="960" height="542" loading="lazy" alt="Cup tilted strongly right, the palm turning toward the camera">
+        <img src="media/fig8-6.webp" width="960" height="542" loading="lazy" alt="Cup at its steepest tilt, the palm facing the camera">
+      </div>
+      <figcaption>Recorded frames of the wrist control. Fig.&nbsp;8 of the paper.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap split" aria-labelledby="open">
+  <h2 id="open">Still to be verified</h2>
+  <div class="prose">
+    <p>The experiment used a single cup, and the paper does not report a tracking error. The authors list three next steps:</p>
+    <ul>
+      <li>Check that pose estimation is reliable enough across different objects.</li>
+      <li>Measure how often grasps succeed over a range of object poses.</li>
+      <li>Add flexion/extension and ulnar/radial deviation, with an algorithm that controls all three wrist axes from the object’s pose.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap repo" aria-labelledby="repo">
+  <div class="prose">
+    <h2 id="repo">Beyond the paper: receiving an object</h2>
+    <p>The <a href="https://github.com/devsangho/Control-of-Prosthetic-Hand-with-6D-Pose-Estimation">project repository</a> also tracks the giver’s hand, drawn here in pink and yellow, to judge the direction an object is handed from. This part is not described in the paper.</p>
+  </div>
+  <figure>
+    <video controls muted playsinline preload="none" poster="media/handover-poster.jpg" width="960" height="720" aria-label="Recorded demonstration: a person hands a mug to the prosthetic hand from the side, takes it back, then hands it over from above">
+      <source src="media/handover.mp4" type="video/mp4">
+    </video>
+    <figcaption>Recorded demonstration from the project repository, 24 seconds, no sound.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap cite" aria-labelledby="cite">
+  <div class="cite-head"><h2 id="cite">BibTeX</h2><button class="toggle" type="button" id="copy" hidden>Copy</button></div>
+  <pre tabindex="0" id="bib">@article{park2024wrist,
+  title   = {Wrist Control of Prosthetic Hands with Object Pose Estimation},
+  author  = {Park, Seong Bin and Yun, Sang Ho and Shin, Eun Soo and
+             Choi, Tae Hwan and Nam, Woo Chul},
+  journal = {Journal of the Korean Society for Precision Engineering},
+  volume  = {41},
+  number  = {5},
+  pages   = {341--346},
+  year    = {2024},
+  doi     = {10.7736/JKSPE.024.019}
+}</pre>
+</section>
+</main>
+
+<script src="main.js"></script>
+
+<footer>
+  <div class="wrap">
+    <div class="credits">
+      <p>Figs. 3, 4(b), 7 and 8 are from the paper, © The Korean Society for Precision Engineering, licensed <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC&nbsp;BY&#8209;NC&nbsp;3.0</a>. They were cropped, resized and compressed. Videos were converted from the project repository’s GIFs, with dithering removed and size increased.</p>
+      <p>The research was supported by the National Research Foundation of Korea, funded by the Ministry of Science and ICT (2023R1A2C1006655), and by a Seoul campus town technology matching project (CT230026).</p>
+    </div>
+    <div class="visitor-map" aria-label="Visitor map">
+      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=WbLFK1HPaDbGRu6yKsAL3AQ8mv3KbGvvykQ5z3j8tAE&cl=ffffff&w=a"></script>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
